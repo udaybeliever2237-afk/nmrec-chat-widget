@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NMREC Chat Widget — Local Preview</title>
+  <style>
+    :root{--maroon:#850900;--ink:#1c2738;--muted:#5b6575;--blue:#2468f4;--line:#e3e7ed}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8f9fb}
+    .top{background:var(--maroon);color:#fff;padding:18px max(20px,calc((100% - 1160px)/2));font-weight:750;font-size:18px}
+    .nav{background:#fff;border-bottom:1px solid var(--line);padding:13px 22px;text-align:center;color:#3c4658;font-weight:600;word-spacing:16px}
+    .hero{max-width:1160px;margin:0 auto;padding:56px 24px 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;min-height:440px}
+    .eyebrow{color:var(--maroon);text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.12em}
+    h1{font-size:clamp(32px,4vw,50px);line-height:1.12;margin:12px 0 17px;letter-spacing:-.035em}
+    p{color:var(--muted)}.hero p{font-size:17px;max-width:610px}
+    .preview-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(30,43,65,.06)}
+    .preview-card h2{margin:0 0 8px;font-size:21px}.preview-card ul{padding-left:19px;color:var(--muted)}.preview-card li{margin:8px 0}
+    .section{background:#fff;border-top:1px solid var(--line);padding:28px 24px;min-height:150px;text-align:center}.section small{color:#7a8494}
+    .status{max-width:1160px;margin:0 auto;padding:15px 24px;color:#526276;font-size:13px}.tag{display:inline-block;border:1px solid #cddcfb;background:#f0f5ff;color:#2453a9;padding:4px 8px;border-radius:20px;margin:2px;font-size:12px}
+    @media(max-width:750px){.hero{grid-template-columns:1fr;padding-top:35px}.nav{word-spacing:6px;font-size:13px}}
+  </style>
+</head>
+<body>
+  <div class="top">Nalla Malla Reddy Engineering College — Autonomous Institution</div>
+  <div class="nav">Home · Academics · Admissions · Placements · Research & Innovation · Student Activities</div>
+  <div class="hero">
+    <section>
+      <div class="eyebrow">Local widget preview</div>
+      <h1>College information, without searching every page.</h1>
+      <p>This test page demonstrates the floating NMREC chat launcher. Open the blue chat icon in the <strong>bottom-right corner</strong>, ask about college information, and try follow-up questions.</p>
+      <span class="tag">Database knowledge base</span><span class="tag">Official-source links</span><span class="tag">Free-tier API optional</span>
+    </section>
+    <aside class="preview-card">
+      <h2>What this demo does</h2>
+      <p>The crawler indexes public pages from nmrec.edu.in and stores searchable text in SQLite. The chat retrieves matching official content and uses the optional server-side Gemini API to produce a concise answer.</p>
+      <ul><li>Short answers, not long generic explanations</li><li>Source links for users who need more detail</li><li>No API key exposed in browser code</li><li>Database-only fallback when AI is unavailable</li></ul>
+    </aside>
+  </div>
+  <div class="section"><strong>NMREC Chat Widget</strong><br><small>Demo page only — this is not the official college website.</small></div>
+  <div class="status" id="status">Checking local knowledge base…</div>
+  <script>
+    fetch('/api/health').then(r=>r.json()).then(d=>{document.getElementById('status').textContent=`Knowledge base ready: ${d.knowledge_pages} pages and ${d.knowledge_chunks} searchable chunks. AI key configured: ${d.ai_configured ? 'yes' : 'no — database fallback enabled'}.`;}).catch(()=>{document.getElementById('status').textContent='The knowledge base status is unavailable.';});
+  </script>
+  <script src="/widget.js" data-api-base="" data-position="right" data-brand="NMREC Bot" defer></script>
+</body>
+</html>
